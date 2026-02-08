@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: brute_force_coord
+    environment:
+      POSTGRES_DB: brute_force_db
+      POSTGRES_USER: bf_admin
+      POSTGRES_PASSWORD: CHANGE_ME_SECURE_PASSWORD
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    ports:
+      - "0.0.0.0:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init_schema.sql:/docker-entrypoint-initdb.d/init_schema.sql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bf_admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

